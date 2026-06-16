@@ -1,0 +1,186 @@
+/* Contact.css */
+
+.contact {
+  background: var(--dark);
+}
+
+/* Resume banner */
+.contact__resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: var(--radius-xl);
+  padding: 24px 32px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.contact__resume-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--accent-light);
+}
+
+.contact__resume-banner-left svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.contact__resume-banner-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-on-dark);
+  letter-spacing: -0.02em;
+}
+
+.contact__resume-banner-sub {
+  font-size: 0.85rem;
+  color: var(--text-on-dark-muted);
+  margin-top: 3px;
+}
+
+.contact__resume-cta {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  padding: 11px 22px;
+}
+
+/* Contact grid */
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Contact card */
+.contact-card {
+  position: relative;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.contact-card:hover {
+  border-color: color-mix(in srgb, var(--contact-color) 30%, transparent);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.contact-card__glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--contact-color);
+  filter: blur(60px);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+}
+
+.contact-card:hover .contact-card__glow {
+  opacity: 0.1;
+}
+
+/* Header */
+.contact-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-card__icon {
+  color: var(--contact-color);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.contact-card__label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-on-dark-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  flex: 1;
+}
+
+.contact-card__external {
+  color: var(--text-on-dark-muted);
+  opacity: 0;
+  transition: all var(--transition-fast);
+  transform: translate(-3px, 3px);
+}
+
+.contact-card:hover .contact-card__external {
+  opacity: 1;
+  transform: translate(0, 0);
+  color: var(--contact-color);
+}
+
+/* Content */
+.contact-card__value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-on-dark);
+  word-break: break-all;
+  letter-spacing: -0.01em;
+}
+
+.contact-card__desc {
+  font-size: 0.8rem;
+  color: var(--text-on-dark-muted);
+  line-height: 1.5;
+}
+
+.contact-card__cta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--contact-color);
+  margin-top: 6px;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast);
+}
+
+.contact-card:hover .contact-card__cta {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__resume-banner {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact__resume-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact__resume-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
